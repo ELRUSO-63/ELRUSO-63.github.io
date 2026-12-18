@@ -48,6 +48,74 @@ textarea { resize: vertical; max-width: 100%; }
 #toolSearch { flex: 1 1 240px; }
 .field { min-width: 0; }
 .result { overflow-x: auto; }
+.practical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.practical-lab {
+  min-width: 0;
+  border-top: 2px solid var(--cyan);
+}
+.practical-section-head, .practical-lab#lab08-soc { grid-column: 1 / -1; }
+.lab-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lab-heading h3 { margin-top: 8px; }
+.lab-kicker { color: var(--cyan); font-size: .75rem; font-weight: 850; letter-spacing: 1px; }
+.lab-difficulty { white-space: nowrap; }
+.lab-progress { height: 7px; margin: 12px 0; overflow: hidden; border-radius: 99px; background: #222d3c; }
+.lab-progress span { display: block; height: 100%; background: var(--cyan); transition: width .2s ease; }
+.lab-panel {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0a1018;
+}
+.lab-panel h4 { margin: 0 0 8px; color: var(--cyan); }
+.lab-records { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.lab-records li { padding: 8px 10px; border-left: 2px solid var(--line); background: #101722; overflow-wrap: anywhere; }
+.lab-records .critical { border-color: var(--red); }
+.lab-records .warning { border-color: var(--amber); }
+.lab-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lab-evidence > div { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.lab-choices { display: grid; gap: 8px; margin: 10px 0; }
+.lab-choice {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+  text-align: left;
+  color: var(--text);
+  background: #0b1119;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.lab-choice[aria-pressed="true"], .lab-choice.selected { border-color: var(--cyan); background: #10202a; }
+.lab-choice.correct { border-color: var(--green); }
+.lab-choice.incorrect { border-color: var(--red); }
+.lab-choice input[type="checkbox"] { width: 20px; min-height: 0; flex: 0 0 auto; margin: 3px 0 0; }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lab-feedback { margin-top: 10px; }
+.lab-mail-header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+.lab-mail-header strong { color: var(--muted); }
+.lab-url { display: block; max-width: 100%; padding: 8px; overflow-wrap: anywhere; color: var(--amber); background: #080d14; border-radius: 8px; }
+.lab-log-table { width: 100%; border-collapse: collapse; }
+.lab-log-table th, .lab-log-table td { padding: 7px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.lab-log-table td:last-child { overflow-wrap: anywhere; }
+.lab-log-scroll { max-width: 100%; overflow-x: auto; }
+.lab-filter-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lab-filter-row label { display: grid; gap: 4px; color: var(--muted); font-size: .85rem; }
+.lab-timeline { display: grid; gap: 6px; padding-left: 18px; }
+.lab-stage { border-left: 2px solid var(--cyan); }
+.lab-meter { color: var(--green); font-weight: 850; }
 .certificate {
   margin-top: 14px;
   padding: 26px;
@@ -119,6 +187,11 @@ textarea { resize: vertical; max-width: 100%; }
   .section-head > .field { max-width: none !important; }
   h2 { font-size: clamp(1.55rem, 7vw, 2rem); letter-spacing: -.5px; }
   .grid, .two { grid-template-columns: minmax(0, 1fr); }
+  .practical-grid { grid-template-columns: minmax(0, 1fr); }
+  .practical-section-head, .practical-lab#lab08-soc { grid-column: auto; }
+  .lab-evidence { grid-template-columns: minmax(0, 1fr); }
+  .lab-filter-row { grid-template-columns: minmax(0, 1fr); }
+  .lab-log-table th, .lab-log-table td { padding: 6px 4px; font-size: .82rem; }
   .stats { gap: 8px; }
   .stat, .card { padding: 14px; border-radius: 14px; }
   .stat strong { font-size: 1.25rem; }
