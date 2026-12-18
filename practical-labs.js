@@ -315,8 +315,8 @@
   const l = (key, language) => text(LOGS[key], language);
   const e = (key, language) => text(ESCAPE[key], language);
   const safe = (value, language) => html(text(value, language));
-  const button = (action, focusKey, label, active = false, extraClass = "") =>
-    `<button type="button" class="lab-choice ${extraClass}" data-action="${action}" data-focus-key="${focusKey}" aria-pressed="${active}">${label}</button>`;
+  const button = (action, focusKey, label, value = "", active = false, extraClass = "") =>
+    `<button type="button" class="lab-choice ${extraClass}" data-action="${action}" data-value="${html(value)}" data-focus-key="${focusKey}" aria-pressed="${active}">${label}</button>`;
 
   function labHeader(number, title, description, difficulty, progress, score, language) {
     return `<div class="lab-heading"><div><span class="lab-kicker">LAB ${number} · ${safe(title, language)}</span><h3>${safe(title, language)}</h3><p class="muted">${safe(description, language)}</p></div><span class="tag blue lab-difficulty">${safe(c("difficulty", language))}: ${safe(c(difficulty, language))}</span></div><div class="lab-progress" role="progressbar" aria-label="${safe(c("progress", language))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="width:${progress}%"></span></div><p class="small muted">${safe(c("progress", language))}: ${progress}% <span class="lab-meter">${score === null ? "" : `${safe(c("score", language))}: ${score}%`}</span></p>`;
@@ -331,10 +331,10 @@
       ? `<div class="result lab-feedback" role="status"><strong>${safe(score === 100 ? c("correct", language) : c("incorrect", language))} · ${safe(c("score", language))}: ${score}%</strong><p>${safe(SOC.diagnosis, language)}</p><p>${safe(SOC.responseExplanation, language)}</p><p>${safe(c("caseOutcome", language))}: ${safe(consequence, language)}</p><button type="button" class="btn secondary" data-action="soc-retry" data-focus-key="soc-retry">${safe(c("retry", language))}</button></div>`
       : `<div class="lab-panel"><h4>${safe(c("caseFile", language))}</h4><strong>${safe(SOC.caseTitle, language)}</strong><p>${safe(SOC.summary, language)}</p><h4>${safe(c("logs", language))}</h4><ul class="lab-records">${SOC.logLines.map(line => `<li>${safe(line, language)}</li>`).join("")}</ul><h4>${safe(c("alerts", language))}</h4><ul class="lab-records">${SOC.alerts.map(item => `<li class="warning">${safe(item, language)}</li>`).join("")}</ul><h4>${safe(c("evidence", language))}</h4><div class="lab-evidence">${SOC.evidence.map(item => `<div>${safe(item, language)}</div>`).join("")}</div></div>
         <h4>${safe(s.phase === 0 ? c("chooseHypothesis", language) : c("chooseResponse", language))}</h4>
-        <div class="lab-choices" role="group" aria-label="${safe(s.phase === 0 ? c("hypothesis", language) : c("response", language))}">${(s.phase === 0 ? SOC.hypotheses : SOC.actions).map(option => button(s.phase === 0 ? "soc-hypothesis" : "soc-action", `soc-${option.id}`, safe(option.label, language), s.phase === 0 ? s.hypothesis === option.id : s.action === option.id)).join("")}</div>
+        <div class="lab-choices" role="group" aria-label="${safe(s.phase === 0 ? c("hypothesis", language) : c("response", language))}">${(s.phase === 0 ? SOC.hypotheses : SOC.actions).map(option => button(s.phase === 0 ? "soc-hypothesis" : "soc-action", `soc-${option.id}`, safe(option.label, language), option.id, s.phase === 0 ? s.hypothesis === option.id : s.action === option.id)).join("")}</div>
         ${s.needsSelection ? `<p class="warning" role="status">${safe(c("selectOne", language))}</p>` : ""}
         ${s.hint ? `<p class="callout" role="status">${safe(s.phase === 0 ? SOC.hypothesisHint : SOC.actionHint, language)} ${safe(c("hintPenalty", language))}</p>` : ""}
-        <div class="lab-actions">${button(s.phase === 0 ? "soc-submit-hypothesis" : "soc-submit-action", "soc-submit", safe(c("check", language)), false, "primary")}${button("soc-hint", "soc-hint", safe(c("hint", language)))}</div>`;
+        <div class="lab-actions">${button(s.phase === 0 ? "soc-submit-hypothesis" : "soc-submit-action", "soc-submit", safe(c("check", language)), "", false, "primary")}${button("soc-hint", "soc-hint", safe(c("hint", language)))}</div>`;
     return `<article class="card practical-lab" id="lab08-soc">${labHeader("08", SOC.title, SOC.description, "medium", progress, score, language)}${content}</article>`;
   }
 
@@ -358,7 +358,7 @@
     ];
     const selection = s.submitted ? "" : `<fieldset class="lab-panel"><legend>${safe(c("inspectSignals", language))}</legend>${signals.map(([id, label]) => `<label class="lab-choice"><input type="checkbox" data-action="phish-flag" data-value="${id}" data-focus-key="phish-flag-${id}" ${s.flags.has(id) ? "checked" : ""}><span>${safe(c(label, language))}</span></label>`).join("")}</fieldset>
       <div class="lab-actions"><button type="button" class="btn primary" data-action="phish-check" data-focus-key="phish-check">${safe(c("check", language))}</button><button type="button" class="btn secondary" data-action="phish-hint" data-focus-key="phish-hint">${safe(c("hint", language))}</button></div>`;
-    const classification = s.submitted ? "" : `<h4>${safe(c("classification", language))}</h4><div class="lab-actions">${button("phish-classify", "phish-suspicious", safe(c("suspicious", language)), s.selectedClass === true)}${button("phish-classify", "phish-legitimate", safe(c("legitimate", language)), s.selectedClass === false)}</div>${s.needsClassification ? `<p class="warning" role="status">${safe(c("selectOne", language))}</p>` : ""}`;
+    const classification = s.submitted ? "" : `<h4>${safe(c("classification", language))}</h4><div class="lab-actions">${button("phish-classify", "phish-suspicious", safe(c("suspicious", language)), "suspicious", s.selectedClass === true)}${button("phish-classify", "phish-legitimate", safe(c("legitimate", language)), "legitimate", s.selectedClass === false)}</div>${s.needsClassification ? `<p class="warning" role="status">${safe(c("selectOne", language))}</p>` : ""}`;
     return `<article class="card practical-lab" id="lab09-phishing">${labHeader("09", PHISH.title, PHISH.description, "medium", progress, null, language)}<p class="small muted">${safe(c("scenario", language))} ${s.index + 1}/${PHISH.emails.length} · ${safe(c("mailDetails", language))}</p><div class="lab-panel"><div class="lab-mail-header"><strong>${safe(c("sender", language))}</strong><span>${safe(mail.sender, language)}</span><strong>${safe(c("subject", language))}</strong><span>${safe(mail.subject, language)}</span><strong>${safe(c("message", language))}</strong><span>${safe(mail.body, language)}</span><strong>${safe(c("displayedLink", language))}</strong><code class="lab-url" dir="ltr">${safe(mail.link, language)}</code></div></div>${classification}${selection}${s.hint && !s.submitted ? `<p class="callout" role="status">${safe(mail.hint, language)} ${safe(c("hintPenalty", language))}</p>` : ""}${feedback}${s.submitted ? `<button type="button" class="btn primary" data-action="phish-next" data-focus-key="phish-next">${safe(s.index === PHISH.emails.length - 1 ? c("finish", language) : c("next", language))}</button>` : ""}</article>`;
   }
 
@@ -424,7 +424,7 @@
     if (s.done) return `<article class="card practical-lab" id="lab12-escape">${labHeader("12", ESCAPE.title, ESCAPE.description, "hard", 100, result.percent, language)}<div class="result lab-feedback" role="status"><h4>${safe(c("scoreLabel", language))}: ${result.percent}%</h4><p>${safe(ESCAPE.final, language)}</p><ol>${ESCAPE.stages.map(stage => `<li>${safe(stage.explanation, language)}</li>`).join("")}</ol><button type="button" class="btn secondary" data-action="escape-retry" data-focus-key="escape-retry">${safe(c("retry", language))}</button></div></article>`;
     const stage = ESCAPE.stages[s.stage];
     const attempt = s.attempts[s.stage];
-    const choices = attempt && attempt.correct ? "" : `<div class="lab-choices" role="group" aria-label="${safe(c("choose", language))}">${stage.options.map((option, index) => button("escape-choice", `escape-choice-${index}`, safe(option, language), s.choice === index)).join("")}</div><div class="lab-actions"><button type="button" class="btn primary" data-action="escape-check" data-focus-key="escape-check">${safe(c("check", language))}</button><button type="button" class="btn secondary" data-action="escape-hint" data-focus-key="escape-hint">${safe(c("hint", language))}</button></div>`;
+    const choices = attempt && attempt.correct ? "" : `<div class="lab-choices" role="group" aria-label="${safe(c("choose", language))}">${stage.options.map((option, index) => button("escape-choice", `escape-choice-${index}`, safe(option, language), String(index), s.choice === index)).join("")}</div><div class="lab-actions"><button type="button" class="btn primary" data-action="escape-check" data-focus-key="escape-check">${safe(c("check", language))}</button><button type="button" class="btn secondary" data-action="escape-hint" data-focus-key="escape-hint">${safe(c("hint", language))}</button></div>`;
     const hint = s.hintLevel ? `<p class="callout" role="status">${safe(stage.hint, language)} ${safe(c("hintPenalty", language))}</p>` : "";
     const warning = s.needsChoice ? `<p class="warning" role="status">${safe(c("selectOne", language))}</p>` : "";
     return `<article class="card practical-lab lab-stage" id="lab12-escape">${labHeader("12", ESCAPE.title, ESCAPE.description, "hard", progress, null, language)}<p class="small muted">${safe(c("stage", language))} ${s.stage + 1}/${ESCAPE.stages.length}</p><div class="lab-panel"><h4>${safe(c("scenario", language))}</h4><p>${safe(stage.prompt, language)}</p></div>${choices}${warning}${hint}${escapeStageFeedback(language)}</article>`;
@@ -452,13 +452,34 @@
     if (!control) return;
     const { action, value } = control.dataset;
     switch (action) {
-      case "soc-hypothesis": state.soc.hypothesis = value; state.soc.needsSelection = false; break;
-      case "soc-action": state.soc.action = value; state.soc.needsSelection = false; break;
-      case "soc-submit-hypothesis": if (state.soc.hypothesis) state.soc.phase = 1; else state.soc.needsSelection = true; break;
-      case "soc-submit-action": if (state.soc.action) state.soc.phase = 2; else state.soc.needsSelection = true; break;
+      case "soc-hypothesis":
+        if (SOC.hypotheses.some(option => option.id === value)) {
+          state.soc.hypothesis = value;
+          state.soc.needsSelection = false;
+        }
+        break;
+      case "soc-action":
+        if (SOC.actions.some(option => option.id === value)) {
+          state.soc.action = value;
+          state.soc.needsSelection = false;
+        }
+        break;
+      case "soc-submit-hypothesis":
+        if (SOC.hypotheses.some(option => option.id === state.soc.hypothesis)) state.soc.phase = 1;
+        else state.soc.needsSelection = true;
+        break;
+      case "soc-submit-action":
+        if (SOC.actions.some(option => option.id === state.soc.action)) state.soc.phase = 2;
+        else state.soc.needsSelection = true;
+        break;
       case "soc-hint": state.soc.hint = true; break;
       case "soc-retry": resetLab("soc"); break;
-      case "phish-classify": state.phishing.selectedClass = control.dataset.focusKey === "phish-suspicious"; state.phishing.needsClassification = false; break;
+      case "phish-classify":
+        if (value === "suspicious" || value === "legitimate") {
+          state.phishing.selectedClass = value === "suspicious";
+          state.phishing.needsClassification = false;
+        }
+        break;
       case "phish-hint": state.phishing.hint = true; break;
       case "phish-check": {
         const s = state.phishing;
@@ -488,13 +509,21 @@
       case "logs-hint": state.logs.hints = Math.min(2, state.logs.hints + 1); break;
       case "logs-check": state.logs.checked = true; break;
       case "logs-retry": resetLab("logs"); break;
-      case "escape-choice": state.escape.choice = Number(value); break;
+      case "escape-choice": {
+        const stage = ESCAPE.stages[state.escape.stage];
+        const choice = value === "" ? Number.NaN : Number(value);
+        if (Number.isInteger(choice) && choice >= 0 && choice < stage.options.length) {
+          state.escape.choice = choice;
+          state.escape.needsChoice = false;
+        }
+        break;
+      }
       case "escape-hint": state.escape.hintLevel = Math.min(1, state.escape.hintLevel + 1); break;
       case "escape-check": {
         const s = state.escape;
-        if (s.choice !== null) {
+        const stage = ESCAPE.stages[s.stage];
+        if (Number.isInteger(s.choice) && s.choice >= 0 && s.choice < stage.options.length) {
           s.needsChoice = false;
-          const stage = ESCAPE.stages[s.stage];
           const previous = s.attempts[s.stage];
           const correct = s.choice === stage.correct;
           s.attempts[s.stage] = {
@@ -508,6 +537,7 @@
       }
       case "escape-next": {
         const s = state.escape;
+        if (!s.attempts[s.stage]?.correct) return;
         if (s.stage + 1 >= ESCAPE.stages.length) s.done = true;
         else {
           s.stage++;
