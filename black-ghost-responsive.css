@@ -48,6 +48,19 @@ textarea { resize: vertical; max-width: 100%; }
 #toolSearch { flex: 1 1 240px; }
 .field { min-width: 0; }
 .result { overflow-x: auto; }
+.certificate {
+  margin-top: 14px;
+  padding: 26px;
+  text-align: center;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  background: #101820;
+  color: var(--text);
+}
+.certificate-label { color: var(--green); font-weight: 900; letter-spacing: 3px; }
+.certificate-title { font-size: clamp(1.55rem, 4vw, 2.1rem); }
+.certificate-score { color: var(--green); }
+.certificate-print { margin-top: 15px; }
 
 @media (max-width: 980px) {
   .wrap { width: min(calc(100% - 32px), 900px); }
@@ -150,4 +163,24 @@ textarea { resize: vertical; max-width: 100%; }
 @media (forced-colors: active) {
   .btn, .filter, .card, .stat, .lesson { border: 1px solid ButtonText; }
   :focus-visible { outline: 2px solid Highlight; }
+}
+
+@media print {
+  @page { margin: 16mm; }
+
+  body * { visibility: hidden !important; }
+  #printableCert, #printableCert * { visibility: visible !important; }
+  #printableCert {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0 !important;
+    color: #111 !important;
+    background: #fff !important;
+    border-color: #111 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #printableCert button { display: none !important; }
 }
